@@ -1,0 +1,22 @@
+def pattern_print(n):
+m = n[::-1]
+s = len(n) // 2
+p = 0
+d = len(n) * 2 - 3
+
+for i in range(len(n)):
+if i == s:
+print(" " * p + n[i])
+x = p
+z = d
+elif i < s:
+print(" " * p + n[i] + " " * d + m[i])
+else:
+x -= 2
+z += 4
+print(" " * x + m[i] + " " * z + n[i])
+p += 2
+d -= 4
+# Example usage:
+pattern_print("Welcomezohocorporations")
+pattern_print("12345")

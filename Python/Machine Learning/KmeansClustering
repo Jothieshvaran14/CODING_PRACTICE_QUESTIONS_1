@@ -1,0 +1,28 @@
+import numpy as np 
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import silhouette_score
+
+df=pd.read_csv('Dataset-4.csv')
+
+x=df.iloc[:,:].values
+
+scaler=StandardScaler()
+
+x_standerdized=scaler.fit_transform(x)
+
+model=KMeans(n_clusters=4,random_state=42)
+
+cluster=model.fit_predict(x_standerdized)
+
+plt.scatter(x_standerdized[:,0],x_standerdized[:,1],c=cluster,cmap='viridis',marker='o',edgecolors='k')
+
+plt.title("Kmeans")
+
+plt.show()
+
+silhouette_avg=silhouette_score(x_standerdized,cluster)
+
+print(silhouette_avg)

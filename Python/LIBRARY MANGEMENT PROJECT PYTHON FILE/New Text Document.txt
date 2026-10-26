@@ -1,0 +1,4 @@
+Modules Used:
+	-MYSQL CONNECTER:To establish connection b/w Python and MySQL(backend) to store data
+	-Tkinter:to create a seperate window for the output screen in which the operations are done.
+	-Python Imaging Library (PIL).For adding an image in the background of a tkinter window(aesthetic purpose).

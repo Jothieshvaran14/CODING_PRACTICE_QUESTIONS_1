@@ -1,0 +1,8 @@
+import os
+
+# Check if the file exists in the current directory
+file_name = "Dataset-1.csv"
+if os.path.isfile(file_name):
+    print(f"{file_name} is located in the current directory.")
+else:
+    print(f"{file_name} is NOT located in the current directory.")

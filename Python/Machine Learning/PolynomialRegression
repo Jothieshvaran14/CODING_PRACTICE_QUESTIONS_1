@@ -1,0 +1,32 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score, mean_squared_error
+
+df=pd.read_csv("Dataset-1.csv")
+
+x=df.iloc[:,0].values.reshape(-1,1)
+y=df.iloc[:,1].values
+
+degree=7
+
+poly=PolynomialFeatures(degree=degree)
+x_poly=poly.fit_transform(x)
+
+model=LinearRegression()
+model.fit(x_poly,y)
+
+plt.scatter(x,y,color='blue')
+plt.plot(x,model.predict(poly.transform(x)),color='red')
+plt.title("P reger")
+plt.xlabel('x')
+plt.ylabel('y')
+plt.show()
+
+y_pred_poly=model.predict(x_poly)
+mse=mean_squared_error(y,y_pred_poly)
+r2=r2_score(y,y_pred_poly)
+print("mse:",mse)
+print("r2:",r2)

@@ -1,0 +1,45 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score, mean_squared_error
+
+print("Starting script...")
+
+# Load dataset
+try:
+    dataset = pd.read_csv("C:\Users\Jothi\Desktop\PYTHN PGMS!\Machine Learning\laptop_price-dataset.csv")
+    print("Dataset loaded successfully.")
+except FileNotFoundError:
+    print("File not found. Please check the path and file name.")
+    exit()
+
+# Separate features and target variable
+X = dataset.iloc[:, :-1].values
+Y = dataset.iloc[:, -1].values
+
+# Split the dataset into training and testing sets
+X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.3, random_state=42)
+print("Dataset split into training and testing sets.")
+
+# Create a Linear Regression model and fit it to the training data
+model = LinearRegression()
+model.fit(X_train, Y_train)
+print("Model trained successfully.")
+
+# Visualize the results
+plt.scatter(X_train, Y_train, color='red')
+plt.plot(X_train, model.predict(X_train), color='blue')
+plt.title("Laptop Price vs Features (Training Set)")
+plt.xlabel("Features")
+plt.ylabel("Laptop Prices")
+plt.show()
+
+# Evaluate the model
+Y_pred = model.predict(X_test)
+
+# Print metrics
+print("R-squared: ", r2_score(Y_test, Y_pred))
+print("Mean Squared Error: ", mean_squared_error(Y_test, Y_pred))
+print("Script completed.")
